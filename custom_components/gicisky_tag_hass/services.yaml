@@ -1,0 +1,88 @@
+draw_custom:
+  name: Draw custom image
+  description: Draw a custom image on a Gicisky tag using declarative elements
+  fields:
+    mac_address:
+      name: MAC Address
+      description: The MAC address of the tag
+      required: true
+      selector:
+        text:
+    payload:
+      name: Payload
+      description: List of drawing elements
+      required: true
+      selector:
+        object:
+    background:
+      name: Background
+      description: Background color (white, black, red, or hex)
+      required: false
+      default: white
+      selector:
+        text:
+    rotate:
+      name: Rotate
+      description: Rotation in degrees (0, 90, 180, 270)
+      required: false
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 270
+          step: 90
+    dither:
+      name: Dithering
+      description: Dithering method for color quantization
+      required: false
+      default: none
+      selector:
+        select:
+          options:
+            - none
+            - floydsteinberg
+            - combined
+
+write_image:
+  name: Write image file
+  description: Write an image file to a Gicisky tag
+  fields:
+    mac_address:
+      name: MAC Address
+      description: The MAC address of the tag
+      required: true
+      selector:
+        text:
+    image_path:
+      name: Image Path
+      description: Path to image file (relative to Home Assistant config directory)
+      required: false
+      selector:
+        text:
+    image_data:
+      name: Image Data
+      description: Base64 encoded image data or data URI
+      required: false
+      selector:
+        text:
+    rotate:
+      name: Rotate
+      description: Rotation in degrees (0, 90, 180, 270)
+      required: false
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 270
+          step: 90
+    dither:
+      name: Dithering
+      description: Dithering method for color quantization
+      required: false
+      default: none
+      selector:
+        select:
+          options:
+            - none
+            - floydsteinberg
+            - combined

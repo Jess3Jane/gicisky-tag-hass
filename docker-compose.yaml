@@ -1,0 +1,14 @@
+services:
+  hass:
+    container_name: homeassistant
+    image: "ghcr.io/home-assistant/home-assistant:stable"
+    volumes:
+      - ./devconfig:/config
+      - ./custom_components/gicisky_tag_hass:/config/custom_components/gicisky_tag_hass
+      - /run/dbus:/run/dbus:ro # Essential for Bluetooth
+    network_mode: host # Essential for Bluetooth
+    restart: always
+    privileged: true # Sometimes needed for direct hardware access
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW

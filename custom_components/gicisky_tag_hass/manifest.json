@@ -1,0 +1,20 @@
+{
+    "domain": "gicisky_tag_hass",
+    "name": "Gicisky Tag",
+    "codeowners": ["@Jess3Jane"],
+    "config_flow": true,
+    "dependencies": ["bluetooth"],
+    "bluetooth": [
+        { "manufacturer_id": 20563 }
+    ],
+    "documentation": "https://github.com/Jess3Jane/gicisky-tag-hass",
+    "issue_tracker": "https://github.com/Jess3Jane/gicisky-tag-hass/issues",
+    "iot_class": "local_push",
+    "requirements": [
+        "pillow>=10.0.0",
+        "numpy>=1.24.0",
+        "qrcode>=7.4.0",
+        "bleak-retry-connector>=2.0.0"
+    ],
+    "version": "0.1.0"
+}

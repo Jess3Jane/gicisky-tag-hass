@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+
+# Local dev HA instance
+devconfig/
+!devconfig/.gitkeep
